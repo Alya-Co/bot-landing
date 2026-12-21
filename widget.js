@@ -9,7 +9,7 @@
     ru: {
       name: 'Tinker', open: 'Открыть чат', close: 'Закрыть чат', send: 'Отправить', hint: 'Чат Tinker',
       start: 'Здравствуйте! Я бот Tinker. Такого же можно сделать для вашего бизнеса. Что интересует?',
-      price: 'Бот с ответами на вопросы: €150–400. Запись и напоминания: €300–700. ИИ и CRM: €700–2000. Точную цену назовём после короткого разговора о вашем бизнесе.',
+      price: 'Цена зависит от того, что должен делать бот и где он будет работать. Расскажите о бизнесе в паре слов: бесплатно опишем, как будет работать ваш бот, и назовём точную цену.',
       speed: 'Обычно 3–5 рабочих дней. Простой бот может быть готов от 3 рабочих дней.',
       biz: 'Чем занимается ваш бизнес? Пара слов.', bizPh: 'Например: салон красоты в Торревьехе',
       task: 'Что должен делать бот?', channel: 'Где его запустить?',
@@ -24,7 +24,7 @@
     es: {
       name: 'Tinker', open: 'Abrir chat', close: 'Cerrar chat', send: 'Enviar', hint: 'Chat de Tinker',
       start: '¡Hola! Soy el bot de Tinker. Se puede hacer uno igual para tu negocio. ¿Qué te interesa?',
-      price: 'Bot con respuestas a preguntas: 150–400 €. Reservas y recordatorios: 300–700 €. IA y CRM: 700–2000 €. El precio exacto te lo damos tras una conversación breve sobre tu negocio.',
+      price: 'El precio depende de lo que tenga que hacer el bot y de dónde vaya a funcionar. Cuéntanos tu negocio en un par de palabras: te explicamos gratis cómo funcionaría tu bot y te damos el precio exacto.',
       speed: 'Normalmente de 3 a 5 días laborables. Un bot sencillo puede estar listo desde 3 días laborables.',
       biz: '¿A qué se dedica tu negocio? Con un par de palabras basta.', bizPh: 'Por ejemplo: peluquería en Torrevieja',
       task: '¿Qué tiene que hacer el bot?', channel: '¿Dónde lo ponemos en marcha?',
@@ -39,7 +39,7 @@
     en: {
       name: 'Tinker', open: 'Open chat', close: 'Close chat', send: 'Send', hint: 'Tinker chat',
       start: 'Hi! I’m the Tinker bot. We can build one like me for your business. What would you like to know?',
-      price: 'Bot that answers questions: €150–400. Booking and reminders: €300–700. AI and CRM: €700–2000. We’ll give an exact price after a short chat about your business.',
+      price: 'The price depends on what the bot needs to do and where it will run. Tell us about your business in a few words: we’ll describe how your bot would work and give you an exact price, free.',
       speed: 'Usually 3–5 working days. A simple bot can be ready from 3 working days.',
       biz: 'What does your business do? A few words is enough.', bizPh: 'For example: hair salon in Torrevieja',
       task: 'What should the bot do?', channel: 'Where should it run?',
@@ -195,9 +195,20 @@
     root.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
     document.body.appendChild(root);
     render();
-    // автооткрытие один раз за визит, только на широком экране
+    // автооткрытие один раз за визит, только на широком экране:
+    // через 8 секунд и только когда посетитель уже прокрутил первый экран (чтобы не закрывать живой пример бота)
     if (store('tk-closed') === null && window.innerWidth > 700) {
-      setTimeout(function () { if (store('tk-closed') === null && !root.classList.contains('tk-open')) { root.classList.add('tk-open'); } }, 8000);
+      var ready = false;
+      function tryOpen() {
+        var hero = document.getElementById('hx-stage');
+        var past = !hero || hero.getBoundingClientRect().bottom < 0;
+        if (ready && past && store('tk-closed') === null && !root.classList.contains('tk-open')) {
+          root.classList.add('tk-open');
+          window.removeEventListener('scroll', tryOpen);
+        }
+      }
+      setTimeout(function () { ready = true; tryOpen(); }, 8000);
+      window.addEventListener('scroll', tryOpen, { passive: true });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
