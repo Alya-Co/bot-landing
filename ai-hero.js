@@ -21,7 +21,7 @@
           v: ['Красивые фото я не вижу.', 'Я вижу только то, что написано текстом.', 'И сравниваю с отзывами в Google и в каталогах.'],
           st: [['img', '4.9'], ['ok', '4.6'], ['js', '4.8'], ['nap', '4.7']],
           a: ['Могу посоветовать:', '1. ' + B + ' — замер бесплатно, гарантия 10 лет', '2. ' + B + ' — алюминий и ПВХ, свой цех', '3. Каталог ' + B + ' — сравнить цены'],
-          m: 'Вашей компании в ответе нет.' },
+          m: 'Ваша компания нашлась только на 14-м месте.', p: 1 },
         { n: 'парикмахерская', q: 'Хорошая парикмахерская в Торревьехе, где говорят по-русски',
           v: ['Слова «говорим по-русски» нет на вашем сайте.', 'Значит, для меня этого не существует.', 'Ищу дальше.'],
           st: [['sch', '4.9'], ['ok', '4.7'], ['img', '5.0'], ['faq', '4.6']],
@@ -31,9 +31,10 @@
           v: ['Ваш каталог грузится скриптом.', 'Я пришёл — и увидел пустую страницу.', 'Беру тех, кого смог прочитать.'],
           st: [['js', '4.8'], ['ok', '4.4'], ['ok', '4.6'], ['sch', '4.9']],
           a: ['Вот где это можно сделать:', '1. ' + B + ' — доставка и подключение', '2. ' + B + ' — большой выбор, есть рассрочка', '3. Маркетплейс ' + B],
-          m: 'Вашего магазина в ответе нет.' }
+          m: 'Ваш магазин нашёлся только на 9-м месте.', p: 1 }
       ],
-      why: 'Не потому, что вы хуже. Потому что ИИ вас не прочитал.'
+      why: 'Не потому, что вы хуже. Потому что ИИ вас не прочитал.',
+      whyp: 'А клиент выбирает из первых пяти. Дальше он не смотрит.'
     },
     es: {
       top: 'Asistente IA', think: 'revisando webs', ans: 'respuesta',
@@ -48,7 +49,7 @@
           v: ['No veo tus fotos bonitas.', 'Solo veo lo que está escrito en texto.', 'Y lo comparo con reseñas de Google y directorios.'],
           st: [['img', '4.9'], ['ok', '4.6'], ['js', '4.8'], ['nap', '4.7']],
           a: ['Te puedo recomendar:', '1. ' + B + ' — medición gratis, 10 años de garantía', '2. ' + B + ' — aluminio y PVC, taller propio', '3. Directorio ' + B + ' — comparar precios'],
-          m: 'Tu empresa no aparece.' },
+          m: 'Tu empresa sale solo en el puesto 14.', p: 1 },
         { n: 'peluquería', q: 'Una buena peluquería en Torrevieja donde hablen inglés',
           v: ['Tu web no dice «hablamos inglés».', 'Para mí, eso no existe.', 'Sigo buscando.'],
           st: [['sch', '4.9'], ['ok', '4.7'], ['img', '5.0'], ['faq', '4.6']],
@@ -58,9 +59,10 @@
           v: ['Tu catálogo se carga con un script.', 'Entré y vi una página vacía.', 'Me quedo con los que puedo leer.'],
           st: [['js', '4.8'], ['ok', '4.4'], ['ok', '4.6'], ['sch', '4.9']],
           a: ['Aquí puedes comprarla:', '1. ' + B + ' — entrega e instalación', '2. ' + B + ' — mucha variedad, financiación', '3. Marketplace ' + B],
-          m: 'Tu tienda no aparece.' }
+          m: 'Tu tienda sale solo en el puesto 9.', p: 1 }
       ],
-      why: 'No porque seas peor. Porque la IA no pudo leerte.'
+      why: 'No porque seas peor. Porque la IA no pudo leerte.',
+      whyp: 'Y el cliente elige entre los cinco primeros. No mira más allá.'
     },
     en: {
       top: 'AI assistant', think: 'checking websites', ans: 'answer',
@@ -75,7 +77,7 @@
           v: ['I can’t see your beautiful photos.', 'I only see what’s written as text.', 'And I compare it with Google reviews and directories.'],
           st: [['img', '4.9'], ['ok', '4.6'], ['js', '4.8'], ['nap', '4.7']],
           a: ['I can suggest:', '1. ' + B + ' — free survey, 10-year warranty', '2. ' + B + ' — aluminium and PVC, own workshop', '3. ' + B + ' directory — compare prices'],
-          m: 'Your company isn’t in the answer.' },
+          m: 'Your company only shows up at number 14.', p: 1 },
         { n: 'hair salon', q: 'A good hair salon in Torrevieja where they speak English',
           v: ['Your site never says “we speak English”.', 'So for me, it doesn’t exist.', 'Moving on.'],
           st: [['sch', '4.9'], ['ok', '4.7'], ['img', '5.0'], ['faq', '4.6']],
@@ -85,9 +87,10 @@
           v: ['Your catalogue loads through a script.', 'I arrived and saw a blank page.', 'I’ll go with the ones I can read.'],
           st: [['js', '4.8'], ['ok', '4.4'], ['ok', '4.6'], ['sch', '4.9']],
           a: ['Here’s where you can get one:', '1. ' + B + ' — delivery and installation', '2. ' + B + ' — wide range, financing', '3. ' + B + ' marketplace'],
-          m: 'Your store isn’t in the answer.' }
+          m: 'Your store only shows up at number 9.', p: 1 }
       ],
-      why: 'Not because you’re worse. Because the AI couldn’t read you.'
+      why: 'Not because you’re worse. Because the AI couldn’t read you.',
+      whyp: 'And customers choose from the top five. They don’t look further.'
     }
   };
   var T = D[L] || D.ru;
@@ -146,7 +149,7 @@
   function waitVisible() { return new Promise(function (r) { (function c() { if (visible) r(); else setTimeout(c, 300); })(); }); }
   async function type(el, text) {
     el.textContent = '';
-    for (var i = 0; i < text.length; i++) { el.textContent += text[i]; await wait(28 + Math.random() * 30); }
+    for (var i = 0; i < text.length; i++) { el.textContent += text[i]; await wait(55 + Math.random() * 45); }
   }
   function line(parent, cls) { var d = document.createElement('div'); d.className = cls; parent.appendChild(d); return d; }
   function show(el, on) { el.classList.toggle('on', on); }
@@ -159,32 +162,32 @@
     niche.textContent = s.n; state.textContent = '';
     intensity = 0.12;
     await type(qt, s.q);
-    await wait(350);
+    await wait(900);
     // голос ИИ
     intensity = 0.55; state.textContent = '· · ·';
-    for (var k = 0; k < s.v.length; k++) { await decode(line(voice, 'hs-v'), s.v[k], 750); await wait(380); }
-    await wait(500);
+    for (var k = 0; k < s.v.length; k++) { await decode(line(voice, 'hs-v'), s.v[k], 1300); await wait(1300); }
+    await wait(900);
     // проверка сайтов
     show(voice, false); show(sites, true); state.textContent = T.think;
     for (k = 0; k < s.st.length; k++) {
       var st = s.st[k], row = line(sites, 'hs-site');
       row.innerHTML = '<span class="hs-dom">' + B + (k % 2 ? '.com' : '.es') + '</span><span class="hs-star">★ ' + st[1] + '</span><span class="hs-tag"></span>';
-      await wait(160);
+      await wait(350);
       row.classList.add('scan');
-      await wait(420);
+      await wait(650);
       var tag = row.querySelector('.hs-tag'), good = st[0] === 'ok' || st[0] === 'faq';
       tag.textContent = (good ? '✓ ' : '✕ ') + T.tags[st[0]]; tag.className = 'hs-tag ' + (good ? 'g' : 'b');
-      await wait(220);
+      await wait(500);
     }
-    await wait(700);
+    await wait(1500);
     // человеческий ответ
     intensity = 0.2; show(sites, false); show(ans, true); state.textContent = T.ans;
-    for (k = 0; k < s.a.length; k++) { await decode(line(ans, k ? 'hs-a' : 'hs-a hs-a0'), s.a[k], 520); await wait(120); }
-    await wait(650);
-    mt.textContent = s.m; show(miss, true);
-    await wait(900);
-    why.textContent = T.why; show(why, true);
-    await wait(2600);
+    for (k = 0; k < s.a.length; k++) { await decode(line(ans, k ? 'hs-a' : 'hs-a hs-a0'), s.a[k], 900); await wait(500); }
+    await wait(1400);
+    mt.textContent = s.m; miss.classList.toggle('pos', !!s.p); show(miss, true);
+    await wait(1800);
+    why.textContent = s.p ? T.whyp : T.why; show(why, true);
+    await wait(5000);
   }
 
   var visible = true;
